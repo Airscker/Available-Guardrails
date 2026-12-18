@@ -1,0 +1,53 @@
+[project]
+name = "available-guardrails"
+version = "0.1.0"
+description = "Certificate-availability planning for simultaneously certified selective prediction"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "scikit-learn>=1.4,<2",
+  "scipy>=1.11,<2",
+  "score-select>=0.1.1",
+]
+
+[project.optional-dependencies]
+# Fine-tuning the intent classifiers and training the CIFAR-100 models.
+training = [
+  "accelerate>=1,<2",
+  "protobuf>=4.25,<5",
+  "sentencepiece>=0.2,<1",
+  "torch==2.6.0",
+  "transformers>=4.48,<6",
+]
+# Trace generation for the four application domains.
+apps = [
+  "datasets>=2.19",
+  "medmnist>=3",
+  "torch==2.6.0",
+  "torchvision==0.21.0",
+  "vllm==0.8.5",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<9",
+]
+
+[tool.uv]
+package = false
+# The two GPU stacks are installed separately; this keeps the training pins unchanged.
+conflicts = [[{ extra = "training" }, { extra = "apps" }]]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

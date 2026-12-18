@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Downloaded data, model traces, and study outputs
+data/
+results/
+gorilla/
+
+# Generated figures and tables
+figures/
